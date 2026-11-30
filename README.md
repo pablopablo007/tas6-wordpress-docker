@@ -43,7 +43,8 @@ tas6-wordpress-docker/
 ├── .gitignore           # evita subir el .env real
 ├── README.md            # este informe
 ├── img/                 # capturas de pantalla
-└── evidencias/          # salidas de los comandos de verificación
+├── evidencias/          # salidas de los comandos de verificación
+└── audio/               # audio explicativo (.mp3)
 ```
 
 ## 4. Variables de entorno (`.env`)
@@ -324,3 +325,7 @@ Devuelve **200** (no redirige a `install.php`) y mantiene el título configurado
 - Una red definida por el usuario permite que los servicios se comuniquen **por nombre** (`db`) y que la base de datos no quede expuesta al exterior.
 - Los contenedores son efímeros; lo que debe perdurar (base de datos y archivos de WordPress) se guarda en **volúmenes**, como se comprobó al hacer `down` y `up`.
 - El `healthcheck` con `service_healthy` controla el orden real de arranque y evita errores de conexión.
+
+## 12. Audio: lo aprendido esta semana
+
+Explicación en audio (1 min 4 s): [audio/TAS6-audio.mp3](audio/TAS6-audio.mp3)
