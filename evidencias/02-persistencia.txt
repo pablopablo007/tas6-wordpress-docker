@@ -1,0 +1,36 @@
+$ docker compose down
+ Container wp_app Stopping 
+ Container wp_app Stopped 
+ Container wp_app Removing 
+ Container wp_app Removed 
+ Container wp_mysql Stopping 
+ Container wp_mysql Stopped 
+ Container wp_mysql Removing 
+ Container wp_mysql Removed 
+ Network tas6-wordpress-docker_wp_network Removing 
+ Network tas6-wordpress-docker_wp_network Removed 
+
+$ docker volume ls   # los volúmenes siguen existiendo
+DRIVER    VOLUME NAME
+local     tas6-wordpress-docker_db_data
+local     tas6-wordpress-docker_wp_data
+
+$ docker compose up -d
+ Network tas6-wordpress-docker_wp_network Creating 
+ Network tas6-wordpress-docker_wp_network Created 
+ Container wp_mysql Creating 
+ Container wp_mysql Created 
+ Container wp_app Creating 
+ Container wp_app Created 
+ Container wp_mysql Starting 
+ Container wp_mysql Started 
+ Container wp_mysql Waiting 
+ Container wp_mysql Healthy 
+ Container wp_app Starting 
+ Container wp_app Started 
+
+$ curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/   # 200 = ya instalado, no redirige a install.php
+200
+
+$ curl -s http://localhost:8080/ | grep -o "<title>.*</title>"
+<title>TAS6 &#8211; WordPress con Docker Compose</title>

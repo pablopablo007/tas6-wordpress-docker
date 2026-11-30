@@ -1,0 +1,37 @@
+$ docker compose ps
+NAME       IMAGE              COMMAND                  SERVICE     CREATED              STATUS                        PORTS
+wp_app     wordpress:latest   "docker-entrypoint.s…"   wordpress   About a minute ago   Up About a minute             0.0.0.0:8080->80/tcp
+wp_mysql   mysql:8.0          "docker-entrypoint.s…"   db          About a minute ago   Up About a minute (healthy)   3306/tcp, 33060/tcp
+
+$ docker network inspect tas6-wordpress-docker_wp_network --format ...
+tas6-wordpress-docker_wp_network (bridge)
+  - wp_mysql  172.18.0.2/16
+  - wp_app  172.18.0.3/16
+
+$ docker exec wp_app getent hosts db
+172.18.0.2      db
+
+$ docker volume ls
+DRIVER    VOLUME NAME
+local     tas6-wordpress-docker_db_data
+local     tas6-wordpress-docker_wp_data
+
+$ docker exec wp_mysql mysql -uwp_user -p*** wordpress -e "SHOW TABLES;"
+Tables_in_wordpress
+wp_commentmeta
+wp_comments
+wp_links
+wp_options
+wp_postmeta
+wp_posts
+wp_term_relationships
+wp_term_taxonomy
+wp_termmeta
+wp_terms
+wp_usermeta
+wp_users
+
+$ docker exec wp_mysql mysql ... -e "SELECT option_name, option_value FROM wp_options WHERE option_name IN (\"siteurl\",\"blogname\");"
+option_name	option_value
+blogname	TAS6 - WordPress con Docker Compose
+siteurl	http://localhost:8080
